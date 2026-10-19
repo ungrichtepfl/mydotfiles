@@ -50,6 +50,40 @@ python3 -c 'import sys,urllib.parse as u; print(u.parse_qs(u.urlparse(sys.argv[1
   rm ~/.gnupg/public-keys.d/pubring.db.lock
   ```
 
+## OAuth2 token for Gmail (work)
+
+mbsync, goimapnotify and neomutt get the access token from
+`bin/google-oauth-work.sh`. It reads the secrets from
+`~/.config/google-oauth/work`. This file is not in the repo (the repo is
+public), never commit these values:
+
+```shell
+mkdir -p ~/.config/google-oauth
+cat > ~/.config/google-oauth/work <<'EOF'
+CLIENT_ID=<client id>.apps.googleusercontent.com
+CLIENT_SECRET=<client secret>
+REFRESH_TOKEN=<refresh token>
+EOF
+chmod 600 ~/.config/google-oauth/work
+```
+
+Client ID and secret are in the Google Cloud Console under *APIs & Services →
+Credentials*. To get a new refresh token:
+
+```shell
+~/mydotfiles/scripts/google_oauth2.py \
+        --user=c.ungricht@scewo.com \
+        --client_id=<client id> \
+        --client_secret=<client secret> \
+        --generate_oauth2_token
+```
+
+Open the printed URL, sign in, paste the code back into the script and copy the
+printed `Refresh Token` into the file. Test with `mbsync Work`.
+
+Google revokes the refresh token when the Google password changes, so repeat
+this after every password change.
+
 The configs have been taken from
 [gideonwolfe/neomutt](https://gideonwolfe.com/posts/workflow/neomutt/intro/).
 
