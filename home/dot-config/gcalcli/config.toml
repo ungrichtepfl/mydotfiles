@@ -1,4 +1,7 @@
 #:schema https://raw.githubusercontent.com/insanum/gcalcli/HEAD/data/config-schema.json
 
+[calendars]
+default-calendars = ["c.ungricht@scewo.com"]
+
 [output]
 week-start = "monday"

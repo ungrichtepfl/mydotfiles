@@ -21,3 +21,27 @@ IMAPAccount personal
  Create Both
  Expunge Both
  SyncState *
+
+
+IMAPAccount work
+ Host imap.gmail.com
+ User c.ungricht@scewo.com
+ PassCmd "~/mydotfiles/bin/google-oauth-work.sh"
+ AuthMechs XOAUTH2
+ TLSType IMAPS
+
+ IMAPStore work-remote
+ Account work
+
+ MaildirStore work-local
+ Subfolders Verbatim
+ Path ~/Mail/Work/
+ Inbox ~/Mail/Work/INBOX
+
+ Channel Work
+ Far :work-remote:
+ Near :work-local:
+ Patterns * !"[Gmail]/All Mail" !"[Gmail]/Important" !"[Gmail]/Starred" !"[Gmail]/Bin"
+ Create Both
+ Expunge Both
+ SyncState *

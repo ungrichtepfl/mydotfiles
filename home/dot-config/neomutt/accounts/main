@@ -1,5 +1,5 @@
 # vim: filetype=muttrc
-set folder = ~/Mail/Personal    # set to the primary account's folder
+set folder = ~/Mail/Work    # set to the primary account's folder
 set spoolfile  = +INBOX  # NOTE: Needed otherwise not working
 set mbox_type = maildir
 set nm_default_url = "notmuch://$HOME/Mail"
@@ -10,10 +10,13 @@ set query_format="%4c %t %-70.70a %-70.70n %?e?(%e)?"
 
 folder-hook ~/Mail/Personal/ 'source ~/.config/neomutt/accounts/switch; \
                               source ~/.config/neomutt/accounts/personal'
+folder-hook ~/Mail/Work/     'source ~/.config/neomutt/accounts/switch; \
+                              source ~/.config/neomutt/accounts/work'
 
 macro index,pager <f2> '<sync-mailbox><enter-command>source ~/.config/neomutt/accounts/personal<enter><change-folder>!<enter>'
+macro index,pager <f3> '<sync-mailbox><enter-command>source ~/.config/neomutt/accounts/work<enter><change-folder>!<enter>'
 
-# NOTE: Add new mailboxes ,folder hooks here and change mailbox macros here:
+# NOTE: Add new mailboxes and folder hook here:
 #  Also, to not forget to add the account to ./home/dot-config/isyncrc and ./home/dot-config/goimapnotify/
 #  Otherwise syncing will not work
 

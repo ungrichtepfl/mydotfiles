@@ -34,3 +34,38 @@ configurations:
         onDeletedMail: bash -c "mbsync Personal:Deleted"
         onChangedMailPost: bash -c "notmuch new"
         onNewMailPost: bash -c "notmuch new"
+  - host: imap.gmail.com
+    port: 993
+    tls: true
+    tlsOptions:
+      rejectUnauthorized: false
+    username: c.ungricht@scewo.com
+    xoAuth2: true
+    passwordCmd: "~/mydotfiles/bin/google-oauth-work.sh"
+    boxes:
+      - mailbox: INBOX
+        onNewMail: bash -c "mbsync Work:INBOX"
+        onDeletedMail: bash -c "mbsync Work:INBOX"
+        onChangedMail: bash -c "mbsync Work:INBOX"
+        onChangedMailPost: bash -c "notmuch new"
+        onNewMailPost: bash -c 'notmuch new; ~/.config/neomutt/new_email_notify.sh "Work" "New Email" "New work emails"'
+      - mailbox: "[Gmail]/Trash"
+        onNewMail: bash -c "mbsync Work:\[Gmail\]/Trash"
+        onDeletedMail: bash -c "mbsync Work:\[Gmail\]/Trash"
+        onChangedMailPost: bash -c "notmuch new"
+        onNewMailPost: bash -c "notmuch new"
+      - mailbox: "[Gmail]/Sent Mail"
+        onNewMail: bash -c "mbsync Work:\[Gmail\]/Sent\ Mail"
+        onDeletedMail: bash -c "mbsync Work:\[Gmail\]/Sent\ Mail"
+        onChangedMailPost: bash -c "notmuch new"
+        onNewMailPost: bash -c "notmuch new"
+      - mailbox: "[Gmail]/Drafts"
+        onNewMail: bash -c "mbsync Work:\[Gmail\]/Drafts"
+        onDeletedMail: bash -c "mbsync Work:\[Gmail\]/Drafts"
+        onChangedMailPost: bash -c "notmuch new"
+        onNewMailPost: bash -c "notmuch new"
+      - mailbox: "[Gmail]/Spam"
+        onNewMail: bash -c "mbsync Work:\[Gmail\]/Spam"
+        onDeletedMail: bash -c "mbsync Work:\[Gmail\]/Spam"
+        onChangedMailPost: bash -c "notmuch new"
+        onNewMailPost: bash -c "notmuch new"
