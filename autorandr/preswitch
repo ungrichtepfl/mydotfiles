@@ -1,0 +1,3 @@
+#!/bin/sh
+# The X screen can report 0x0 mm, then "xrandr --fb" fails with BadValue.
+xrandr --dpi 96
