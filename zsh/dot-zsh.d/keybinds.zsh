@@ -18,4 +18,17 @@ yazicd () {
     fi
 }
 bindkey -s '^[o' 'yazicd\n'
-bindkey -s '^o' 'cd "$(fd . ~ -t d | fzf)"\n'
+bindkey -s '^o' 'cd "$(fd --one-file-system . ~ -t d | fzf)"\n'
+
+rclonecd () {
+    local mounts=(${(f)"$(findmnt -ln -t fuse.rclone -o TARGET | sort -u)"})
+    if (( ${#mounts} == 0 )); then
+        echo "no rclone mounts" >&2
+        return 1
+    fi
+    local dir
+    # -j48: the threads wait for Drive, not the CPU; 48 reached rclone's request limit.
+    # Not a pipe: zsh would wait for bfs to end after a folder is picked.
+    dir="$(fzf < <(bfs -j48 "${mounts[@]}" -type d))" && cd "$dir"
+}
+bindkey -s '^[g' 'rclonecd\n'
