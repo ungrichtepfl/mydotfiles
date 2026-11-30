@@ -1,5 +1,15 @@
 #!/bin/sh
 
+# Set the font DPI for the monitors, so that everything has a readable size.
+"$HOME/.local/bin/set-xft-dpi.sh"
+
+# GDK_SCALE=2 can come from /etc/environment, where it makes the lightdm greeter
+# readable. In the session it must be unset: Chromium based apps and GTK4 scale
+# by GDK_SCALE and Xft.dpi together, and GTK4 ignores GDK_DPI_SCALE. This must
+# run before dbus starts, because dbus starts the file dialog of flatpak apps
+# (xdg-desktop-portal-gtk) with this environment.
+unset GDK_SCALE GDK_DPI_SCALE
+
 # DISTRO SPECIFIC CONFIG
 DISTRO="$(lsb_release -i | cut -f 2-)"
 
@@ -20,6 +30,3 @@ if [ -z "$SSH_AUTH_SOCK" ]; then
     export SSH_AUTH_SOCK SSH_AGENT_PID
     ssh-add "$HOME/.ssh/id_ed25519"
 fi
-
-# Set the font DPI for the monitors, so that fonts have a readable size.
-"$HOME/.local/bin/set-xft-dpi.sh"
