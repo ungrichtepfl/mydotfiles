@@ -10,8 +10,16 @@ switch to fix it. Install:
 ln -s ~/mydotfiles/autorandr/preswitch ~/.config/autorandr/preswitch
 ```
 
-The DisplayLink outputs can swap names between plug-ins, and profiles match by
-name + EDID. So keep one profile for each order (`work`, `work-swapped`).
+`settings.ini`: the DisplayLink outputs get different names on each plug-in.
+`match-edid` makes autorandr match monitors by EDID (both monitors are the same
+model, but their serials differ), so one `work` profile is enough.
+`skip-options=crtc` is needed with it: each DisplayLink output can use only its
+own CRTC, and the renamed profile would keep the CRTC of the other output.
+Install:
+
+```shell
+ln -s ~/mydotfiles/autorandr/settings.ini ~/.config/autorandr/settings.ini
+```
 
 ## DisplayLink driver on Void
 
