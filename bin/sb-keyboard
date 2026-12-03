@@ -6,13 +6,13 @@ keyboard="svkbd-mobile-intl"
 
 command -v "$keyboard" >/dev/null 2>&1 || exit
 
+. sb-theme-and-helpers
+
 case $BLOCK_BUTTON in
     1)
-        # dwmblocks reads this script's output, so the keyboard must not keep it open
-        pkill -xf "$keyboard" || setsid -f "$keyboard" >/dev/null 2>&1
+        pkill -xf "$keyboard" || run_detached "$keyboard"
         ;;
-    6) sensible-terminal.sh -e "$EDITOR" "$0" ;;
+    6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
-. sb-theme
 display " 󰌌 "

@@ -1,6 +1,6 @@
 home := home
 flags := -v --restow --dotfiles
-ignore := '\.md$$|\.gitignore$$'
+ignore := '\.md$$|\.gitignore$$|\.claude$$'
 
 # USER
 

@@ -1,13 +1,15 @@
 #!/bin/sh
 # Display currently playing music.
 
+. sb-theme-and-helpers
+
 case "$BLOCK_BUTTON" in
     1) musicctl prev ;;
     2) musicctl toggle ;;
     3) musicctl next ;;
     4) musicctl seek +5 ;;
     5) musicctl seek -5 ;;
-    6) sensible-terminal.sh -e "$EDITOR" "$0" ;;
+    6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
 status="$(playerctl --no-messages status)" || exit 1
@@ -19,5 +21,4 @@ esac
 
 song="$(playerctl metadata --format="{{title}} - {{artist}}")" || exit 2
 
-. sb-theme
 display "$icon  $song"

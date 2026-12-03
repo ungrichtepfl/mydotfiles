@@ -1,5 +1,5 @@
 #!/bin/sh
-# Utility functions for theming statusbar scripts.
+# Theme and helper functions for statusbar scripts.
 
 dark="#424242"
 light="#535353"
@@ -8,6 +8,13 @@ critical="#f44336"
 foreground="#FFFFFF"
 
 echo="echo"
+
+# Start a click action that opens a window or may wait, so that dwmblocks
+# does not wait for it: it waits until the script and everything holding
+# its output pipe have finished.
+run_detached() {
+    setsid -f "$@" >/dev/null 2>&1
+}
 
 display_noline() {
     echo="echo -n"

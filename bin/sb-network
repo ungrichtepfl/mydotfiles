@@ -1,10 +1,10 @@
 #!/bin/sh
 
-. sb-theme
+. sb-theme-and-helpers
 
 case "$BLOCK_BUTTON" in
-    1) nm-connection-editor ;;
-    6) sensible-terminal.sh -e "$EDITOR" "$0" ;;
+    1) run_detached nm-connection-editor ;;
+    6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
 # icons for common interface types (no leading spaces)

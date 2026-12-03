@@ -1,11 +1,11 @@
 #!/bin/sh
 # Display RAM usage.
 
-. sb-theme
+. sb-theme-and-helpers
 
 case "$BLOCK_BUTTON" in
-    1) sensible-terminal.sh -e htop ;;
-    6) sensible-terminal.sh -e "$EDITOR" "$0" ;;
+    1) run_detached sensible-terminal.sh -e htop ;;
+    6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
 # Read values from /proc/meminfo. `Mem:` reports kB used (incl. cache/buffers)

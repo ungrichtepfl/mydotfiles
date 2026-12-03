@@ -7,5 +7,5 @@ if [ ! -f "$PID_FILE" ]; then
     exit
 fi
 
-. sb-theme
+. sb-theme-and-helpers
 display ""
