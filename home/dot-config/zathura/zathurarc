@@ -17,7 +17,7 @@ set guioptions ""
 
 # zathurarc-dark
 
-set font "inconsolata 15"
+set font "inconsolata 18"
 set default-bg "#000000" #00
 set default-fg "#F7F7F6" #01
 
@@ -35,6 +35,7 @@ set notification-warning-fg "#151515" #00
 
 set highlight-color "rgba(244,191,117,0.4)"
 set highlight-active-color "rgba(106,159,181,0.4)"
+set highlight-fg "#D00000"
 
 set completion-highlight-fg "#151515" #02
 set completion-highlight-bg "#90A959" #0C
