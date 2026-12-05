@@ -19,7 +19,7 @@ if [ "$DISTRO" = "VoidLinux" ]; then
         dua-cli autorandr yazi resvg poppler wiki-tui delta \
         i3 i3status-rust dmenu i3lock-color cups cups-filters \
         system-config-printer cups-pk-helper lightdm lightdm-gtk3-greeter \
-        elogind clang flatpak xdg-desktop-portal-gtk gthumb mupdf ImageMagick \
+        elogind clang flatpak xdg-desktop-portal-gtk gthumb mupdf zathura-pdf-mupdf ImageMagick \
         neomutt tmux mpv w3m-img notmuch pandoc urlscan \
         isync xdg-utils cyrus-sasl-xoauth2 goimapnotify vlc inkscape \
         nerd-fonts font-awesome6 flameshot Solaar tealdeer avidemux docker \

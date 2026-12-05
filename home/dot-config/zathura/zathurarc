@@ -33,8 +33,8 @@ set notification-error-fg "#151515" #00
 set notification-warning-bg "#AC4142" #08
 set notification-warning-fg "#151515" #00
 
-set highlight-color "#F4BF75" #0A
-set highlight-active-color "#6A9FB5" #0D
+set highlight-color "rgba(244,191,117,0.4)"
+set highlight-active-color "rgba(106,159,181,0.4)"
 
 set completion-highlight-fg "#151515" #02
 set completion-highlight-bg "#90A959" #0C
@@ -45,7 +45,7 @@ set completion-fg "#E0E0E0" #0C
 set notification-bg "#90A959" #0B
 set notification-fg "#151515" #00
 
-set recolor "true"
+set recolor "false"
 set recolor-lightcolor "#000000" #00
 set recolor-darkcolor "#E0E0E0" #06
 set recolor-reverse-video "true"
@@ -54,6 +54,3 @@ set recolor-keephue "true"
 
 set render-loading "false"
 set scroll-step 50
-unmap f
-map f toggle_fullscreen
-map [fullscreen] f toggle_fullscreen
