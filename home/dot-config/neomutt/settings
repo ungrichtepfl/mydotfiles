@@ -34,7 +34,7 @@ set history=5000
 
 unset confirm_append      # don't ask, just do!
 set quit                 # don't ask, just do!!
-set beep_new             # bell on new mails
+unset beep_new           # zellij turns the bell into a "Pane #N bell" desktop notification; goimapnotify already notifies
 set thorough_search      # strip headers and eval mimes before searching
 set timeout = 0
 set mail_check = 5
