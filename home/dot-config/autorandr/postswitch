@@ -1,0 +1,3 @@
+#!/bin/sh
+# feh scales the wallpaper to the screen size it sees, so redraw it after each switch.
+[ ! -f "$HOME/.fehbg" ] || sh "$HOME/.fehbg"
