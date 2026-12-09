@@ -7,6 +7,9 @@ sudo xbps-install -S lightdm lightdm-gtk3-greeter
 **COPY** the files to `/etc/lightdm`. Do not symlink them, it will not work as
 when lightdm starts the home directory is most probably not yet mounted.
 
+`display-setup.sh` runs as root when the X server starts, before the greeter.
+It sets the keyboard layout and runs autorandr.
+
 Also, the background image that you want must be installed at `/usr/share/pixmaps/`
 called `lightdm-background.jpeg`.
 Also copy the theme and icons that you want to use to `/usr/share/themes/`, `/usr/share/icons/`

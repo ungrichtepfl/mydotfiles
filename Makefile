@@ -88,6 +88,7 @@ gtk:
 .PHONY: lightdm
 lightdm:
 	-sudo cp -i lightdm/lightdm.conf lightdm/lightdm-gtk-greeter.conf /etc/lightdm/
+	-sudo cp -i lightdm/display-setup.sh /etc/lightdm/ && sudo chmod 0755 /etc/lightdm/display-setup.sh
 
 .PHONY: polkit
 polkit:
