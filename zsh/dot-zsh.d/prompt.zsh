@@ -64,15 +64,15 @@ parse_git_state() {
     echo -n "$GIT_STATE"
 }
 
-# Inside a repository: "±" box, then the state dots and the branch (git) or
-# the description of @ (jj) on a grey box. Always: the exit code box.
+# Inside a repository: a branch icon, the state dots and the branch (git) or the
+# description of @ (jj) on a grey box. Always: the exit code box.
 git_prompt_string() {
     local git_where="$(parse_git_branch)"
 
     if [ -n "$git_where" ]; then
         local state="$(parse_git_state)"
         [ -n "$state" ] && state="$state "
-        echo -n "%K{$c_blue}%F{$c_black} ± %K{$c_grey}%F{$c_white} $state%F{$c_white}${git_where#(refs/heads/|tags/)} %k%f"
+        echo -n "%K{$c_grey}%F{$c_blue}  %F{$c_white}$state%F{$c_white}${git_where#(refs/heads/|tags/)} %k%f"
         echo -n "%(?.. )"
     fi
     echo -n "$EXIT_CODE_BOX"
