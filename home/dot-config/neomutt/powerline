@@ -29,19 +29,19 @@ tag-formats "replied" "GR" \
             "signed" "GS" \
             "attachment" "GA" \
 
-color status color248 black
+color status color249 color236
 # powerline status bar hack
-color status green black '󰇮'
-color status yellow black ''
-color status red black ''
-color status brightblack blue '(.*)' 1
-color status blue black '.*()' 1
-color status black blue '\s* [0-9]+\s*'
-color status blue black '().*$' 1
-color status color248 black '()\s*\s*[0-9]+\s*' 1
-color status black yellow '\s*\s*[0-9]+\s*'
-color status blue yellow '() ([0-9]+%|all|end) \s*' 1
-color status black blue ' ([0-9]+%|all|end) \s*'
-color status color248 black '()\s*' 1
-color status default black ''
+color status color115 color236 '󰇮'
+color status color179 color236 ''
+color status color174 color236 ''
+color status color235 color111 '(.*)' 1
+color status color111 color236 '.*()' 1
+color status color235 color111 '\s* [0-9]+\s*'
+color status color111 color236 '().*$' 1
+color status color249 color236 '()\s*\s*[0-9]+\s*' 1
+color status color235 color179 '\s*\s*[0-9]+\s*'
+color status color111 color179 '() ([0-9]+%|all|end) \s*' 1
+color status color235 color111 ' ([0-9]+%|all|end) \s*'
+color status color249 color236 '()\s*' 1
+color status default color236 ''
 

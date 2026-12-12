@@ -1,80 +1,83 @@
 # vim: filetype=neomuttrc
 
+# onedark (same as dwm, zellij, nvim), as the nearest xterm-256 colors:
+#  color235 #1e222a  color236 #282c34  color240 #545862  color249 #abb2bf
+#  color111 blue  color68 dark blue  color67 steel  color115 green
+#  color176 pink  color179 orange  color174 red
 # NOTE: Check https://web.archive.org/web/20190712111427/https://jonasjacek.github.io/colors/
 #  for xterm-colors
 
 # Header colors:
-color header cyan default ".*"
-color header standout cyan default "^(From)"
-color header standout color248 default "^(Subject)"
+color header color249 default ".*"
+color header bold color111 default "^(Subject)"
 
 mono bold bold
 mono underline underline
 mono indicator reverse
 mono error bold
 color normal default default
-color indicator black color248 # currently selected message.
-color sidebar_indicator bold color248 black
-color sidebar_ordinary blue black
-color sidebar_highlight color248 black
-color sidebar_divider blue black
-color sidebar_new brightblue black
-color normal bold color248 default
-color error red default
-color tilde black default
-color message cyan default
-color markers red color248
-color attachment color248 default
-color search black color248
-color status bold color248 black
-color hdrdefault brightgreen default
-color quoted green default
-color quoted1 blue default
-color quoted2 cyan default
-color quoted3 color248 default
-color quoted4 red default
-color quoted5 brightred default
-color signature brightgreen default
-color bold black default
-color underline black default
+color indicator bold color111 color236 # currently selected message.
+color sidebar_indicator bold color235 color111
+color sidebar_ordinary color249 default
+color sidebar_highlight color111 color236
+color sidebar_divider color240 default
+color sidebar_new bold color115 default
+color normal color249 default
+color error color174 default
+color tilde color240 default
+color message color111 default
+color markers color174 default
+color attachment color176 default
+color search color235 color179
+color status color249 color236
+color hdrdefault color67 default
+color quoted color67 default
+color quoted1 color176 default
+color quoted2 color115 default
+color quoted3 color179 default
+color quoted4 color174 default
+color quoted5 color111 default
+color signature color67 default
+color bold bold color249 default
+color underline underline color249 default
 color normal default default
 
-color body brightred default "[\-\.+_a-zA-Z0-9]+@[\-\.a-zA-Z0-9]+" # Email addresses
-color body brightblue default "(https?|ftp|file)://[\-\.,/%~_:?&=\#a-zA-Z0-9;+]+" # URL
-color body green default "\`[^\`]*\`" # Green text between ` and `
-color body brightblue default "^# \.*" # Headings as bold blue
-color body brightcyan default "^## \.*" # Subheadings as bold cyan
-color body brightgreen default "^### \.*" # Subsubheadings as bold green
-color body color248 default "^(\t| )*(-|\\*) \.*" # List items as color248
-color body brightcyan default "[;:][-o][)/(|]" # emoticons
-color body brightcyan default "[;:][)(|]" # emoticons
-color body brightcyan default "[ ][*][^*]*[*][ ]?" # more emoticon?
-color body brightcyan default "[ ]?[*][^*]*[*][ ]" # more emoticon?
-color body red default "(BAD signature)"
-color body cyan default "(Good signature)"
-color body brightblack default "^gpg: Good signature .*"
-color body bold color248 default "^gpg: "
-color body bold color248 red "^gpg: BAD signature from.*"
+color body color176 default "[\-\.+_a-zA-Z0-9]+@[\-\.a-zA-Z0-9]+" # Email addresses
+color body color111 default "(https?|ftp|file)://[\-\.,/%~_:?&=\#a-zA-Z0-9;+]+" # URL
+color body color115 default "\`[^\`]*\`" # Green text between ` and `
+color body bold color111 default "^# \.*" # Headings as bold blue
+color body bold color68 default "^## \.*" # Subheadings as bold cyan
+color body bold color115 default "^### \.*" # Subsubheadings as bold green
+color body color249 default "^(\t| )*(-|\\*) \.*" # List items
+color body color179 default "[;:][-o][)/(|]" # emoticons
+color body color179 default "[;:][)(|]" # emoticons
+color body color179 default "[ ][*][^*]*[*][ ]?" # more emoticon?
+color body color179 default "[ ]?[*][^*]*[*][ ]" # more emoticon?
+color body color174 default "(BAD signature)"
+color body color115 default "(Good signature)"
+color body color115 default "^gpg: Good signature .*"
+color body bold color249 default "^gpg: "
+color body bold color235 color174 "^gpg: BAD signature from.*"
 mono body bold "^gpg: Good signature"
 mono body bold "^gpg: BAD signature from.*"
-color body red default "([a-z][a-z0-9+-]*://(((([a-z0-9_.!~*'();:&=+$,-]|%[0-9a-f][0-9a-f])*@)?((([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?|[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)(:[0-9]+)?)|([a-z0-9_.!~*'()$,;:@&=+-]|%[0-9a-f][0-9a-f])+)(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?(#([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?|(www|ftp)\\.(([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?(:[0-9]+)?(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?(#([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?)[^].,:;!)? \t\r\n<>\"]"
+color body color111 default "([a-z][a-z0-9+-]*://(((([a-z0-9_.!~*'();:&=+$,-]|%[0-9a-f][0-9a-f])*@)?((([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?|[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)(:[0-9]+)?)|([a-z0-9_.!~*'()$,;:@&=+-]|%[0-9a-f][0-9a-f])+)(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?(#([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?|(www|ftp)\\.(([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?(:[0-9]+)?(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?(#([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?)[^].,:;!)? \t\r\n<>\"]"
 
 # Default index colors:
-color index blue default '.*'
-color index_author bold blue default '.*'
-color index_subject blue default '.*'
+color index color249 default '.*'
+color index_author bold color111 default '.*'
+color index_subject color252 default '.*'
 
 # For new and unread mail:
-color index italic bold color159 black "~N"
-color index_author italic bold color159 black "~N"
-color index_subject italic bold color159 black "~N"
-color index italic bold color159 black "~O"
-color index_author italic bold color159 black "~O"
-color index_subject italic bold color159 black "~O"
+color index italic bold color115 color236 "~N"
+color index_author italic bold color115 color236 "~N"
+color index_subject italic bold color115 color236 "~N"
+color index italic bold color115 color236 "~O"
+color index_author italic bold color115 color236 "~O"
+color index_subject italic bold color115 color236 "~O"
 
 # For flagged mail:
-color index black lightblue "~F"
-color index_author bold black lightblue "~F"
-color index_subject black lightblue "~F"
+color index bold color179 color236 "~F"
+color index_author bold color179 color236 "~F"
+color index_subject bold color179 color236 "~F"
 
-color progress black blue
+color progress color235 color111
