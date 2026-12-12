@@ -16,6 +16,55 @@ diff-instructions = false
 "diff modified" = "yellow"
 "diff untracked" = "red"
 
+# onedark, same colors as dwm, the statusbar, zellij and the zsh prompt (from chadwm).
+# The working-copy labels default to "bright" colors, so they are set again;
+# the working copy stays bold.
+change_id = "#c678dd"
+"working_copy change_id" = "#c678dd"
+commit_id = "#7aa2f7"
+"working_copy commit_id" = "#7aa2f7"
+author = "#ebcb8b"
+"working_copy author" = "#ebcb8b"
+committer = "#ebcb8b"
+"working_copy committer" = "#ebcb8b"
+timestamp = "#668ee3"
+"working_copy timestamp" = "#668ee3"
+working_copies = "#7eca9c"
+"working_copy working_copies" = "#7eca9c"
+bookmark = "#7eca9c"
+"working_copy bookmark" = "#7eca9c"
+bookmarks = "#7eca9c"
+"working_copy bookmarks" = "#7eca9c"
+local_bookmarks = "#7eca9c"
+"working_copy local_bookmarks" = "#7eca9c"
+remote_bookmarks = "#7eca9c"
+"working_copy remote_bookmarks" = "#7eca9c"
+tag = "#caaa6a"
+"working_copy tag" = "#caaa6a"
+tags = "#caaa6a"
+"working_copy tags" = "#caaa6a"
+local_tags = "#caaa6a"
+"working_copy local_tags" = "#caaa6a"
+remote_tags = "#caaa6a"
+"working_copy remote_tags" = "#caaa6a"
+git_ref = "#7eca9c"
+"working_copy git_ref" = "#7eca9c"
+empty = "#7eca9c"
+"working_copy empty" = "#7eca9c"
+conflict = "#d47d85"
+"working_copy conflict" = "#d47d85"
+"description placeholder" = "#ebcb8b"
+"working_copy description placeholder" = "#ebcb8b"
+"empty description placeholder" = "#7eca9c"
+"working_copy empty description placeholder" = "#7eca9c"
+rest = "#545862"
+separator = "#545862"
+elided = "#545862"
+"node elided" = "#545862"
+"node working_copy" = { fg = "#7eca9c", bold = true }
+"node immutable" = { fg = "#7aa2f7", bold = true }
+"node conflicted" = { fg = "#d47d85", bold = true }
+
 [snapshot]
 auto-track = '''
 all()
