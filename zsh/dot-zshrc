@@ -7,6 +7,7 @@
 # NOTE: run with: ZPROF=1 zsh -i -c exit
 [ -z "$ZPROF" ] || zmodload zsh/zprof
 
+. "$HOME/.zsh.d/ls-colors.zsh" # before options.zsh, which reads LS_COLORS
 . "$HOME/.zsh.d/options.zsh"
 . "$HOME/.zsh.d/keybinds.zsh"
 . "$HOME/.zsh.d/alias.zsh"
