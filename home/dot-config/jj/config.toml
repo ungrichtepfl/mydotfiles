@@ -65,6 +65,20 @@ elided = "#545862"
 "node immutable" = { fg = "#7aa2f7", bold = true }
 "node conflicted" = { fg = "#d47d85", bold = true }
 
+# Graph lines: each branch keeps one of four soft onedark colors (repeated).
+"graph line0" = "#6d8dad"
+"graph line1" = "#c678dd"
+"graph line2" = "#7eca9c"
+"graph line3" = "#caaa6a"
+"graph line4" = "#6d8dad"
+"graph line5" = "#c678dd"
+"graph line6" = "#7eca9c"
+"graph line7" = "#caaa6a"
+"graph line8" = "#6d8dad"
+"graph line9" = "#c678dd"
+"graph line10" = "#7eca9c"
+"graph line11" = "#caaa6a"
+
 [snapshot]
 auto-track = '''
 all()
