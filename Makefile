@@ -67,7 +67,7 @@ fonts:
 
 # SYSTEM
 
-theme :=  Everforest-Dark # MUST BE THE SAME AS IN gtk/settings.ini
+theme :=  adw-gtk3-onedark # MUST BE THE SAME AS IN gtk/settings.ini
 icons := Papirus-Dark # MUST BE THE SAME AS IN gtk/settings.ini
 
 .PHONY: system
