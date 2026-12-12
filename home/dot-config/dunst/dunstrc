@@ -100,20 +100,20 @@
     separator_height = 6
 
     # Padding between text and separator.
-    padding = 10
+    padding = 12
 
     # Horizontal padding.
-    horizontal_padding = 8
+    horizontal_padding = 14
 
     # Padding between text and icon.
     text_icon_padding = 12
 
     # Defines width in pixels of frame around the notification window.
     # Set to 0 to disable.
-    frame_width = 1
+    frame_width = 2
 
     # Defines color of the frame around the notification window.
-    frame_color = "#a0a0a0"
+    frame_color = "#545862"
 
     # Size of gap to display between notifications - requires a compositor.
     # If value is greater than 0, separator_height will be ignored and a border
@@ -186,7 +186,7 @@
     #   %n  progress value if set without any extra characters
     #   %%  Literal %
     # Markup is allowed
-    format = "<b>%s</b>\n%b"
+    format = "<b><span foreground='#7aa2f7'>%s</span></b>\n%b"
 
     # Alignment of message text.
     # Possible values are "left", "center" and "right".
@@ -273,14 +273,14 @@
     # corners.
     # The radius will be automatically lowered if it exceeds half of the
     # notification height to avoid clipping text and/or icons.
-    corner_radius = 10
+    corner_radius = 8
 
     # Define which corners to round when drawing the window. If the corner radius
     # is set to 0 this option will be ignored.
     #
     # Comma-separated list of the corners. The accepted corner values are bottom-right,
     # bottom-left, top-right, top-left, top, bottom, left, right or all.
-    corners = bottom, top-left
+    corners = all
 
     # Ignore the dbus closeNotification message.
     # Useful to enforce the timeout set by dunst configuration. Without this
@@ -343,28 +343,28 @@
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#222222"
-    foreground = "#ffffff"
-	highlight = "#722ae6, #e4b5cb"
+    background = "#1e222a"
+    foreground = "#abb2bf"
+	highlight = "#668ee3, #7aa2f7"
     timeout = 5
     # Icon for notifications with low urgency
     #default_icon = dialog-information
 
 [urgency_normal]
-    background = "#222222"
-    foreground = "#ffffff"
-	frame_color = "#5e5086"
-	highlight = "#722ae6, #e4b5cb"
+    background = "#1e222a"
+    foreground = "#abb2bf"
+	frame_color = "#7aa2f7"
+	highlight = "#668ee3, #7aa2f7"
     timeout = 5
     override_pause_level = 30
     # Icon for notifications with normal urgency
     default_icon = dialog-information
 
 [urgency_critical]
-    background = "#222222"
-    foreground = "#ffffff"
-    frame_color = "#d54e53"
-	highlight = "#d54e53, #f0f0f0"
+    background = "#1e222a"
+    foreground = "#abb2bf"
+    frame_color = "#d47d85"
+	highlight = "#d47d85, #ebcb8b"
     timeout = 0
     override_pause_level = 60
     # Icon for notifications with critical urgency
