@@ -13,7 +13,7 @@ if [ "$DISTRO" = "VoidLinux" ]; then
         vim-huge neovim fastfetch cmake go cronie tzupdate \
         libsixel-devel chafa chafa-devel zoxide xcb-util-image-devel \
         libvips-devel tbb-devel libopencv-devel zenity htop \
-        Thunar thunar-volman gvfs tumbler ffmpeg ffmpegthumbnailer \
+        Thunar thunar-volman gvfs tumbler ffmpeg ffmpegthumbnailer papirus-icon-theme \
         lm_sensors pulsemixer brightnessctl zramen dunst \
         maim xclip feh fd picom ripgrep eza bat dust \
         dua-cli autorandr yazi resvg poppler wiki-tui delta \
