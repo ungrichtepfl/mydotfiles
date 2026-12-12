@@ -1,5 +1,5 @@
 #!/bin/sh
-# Display the current time in HH:MM:SS.
+# Display the date, and the time in HH:MM:SS on its own bright box.
 
 notify() {
     notify-send --icon=office-calendar-symbolic \
@@ -18,4 +18,5 @@ case $BLOCK_BUTTON in
     6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
-display "󰥔  $(date '+%a %b %d • %H:%M:%S')"
+display_noline "󰥔" "$(date '+%a %b %d')"
+display_highlight "$(date '+%H:%M:%S')"

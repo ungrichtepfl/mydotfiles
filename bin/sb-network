@@ -53,15 +53,11 @@ for f in /sys/class/net/w*; do
 
     display_name="$ssid"
     [ -z "$display_name" ] && display_name="$iface"
-    line="$wifiIcon $display_name $ip4"
+    line="$display_name $ip4"
     [ -n "$signal" ] && line="$line ($signal%)"
     [ -n "$vpnIcon" ] && line="$line $vpnIcon"
 
-    if [ -n "$color" ]; then
-        display_noline "$line" "$color"
-    else
-        display_noline "$line"
-    fi
+    display_noline "$wifiIcon" "$line" "$color"
     shown=1
 done
 
@@ -73,9 +69,9 @@ for f in /sys/class/net/e*; do
     ip4=$(ip -o -4 addr show dev "$iface" 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -n1)
     [ -n "$ip4" ] || continue
 
-    line="$ethIcon $ip4"
+    line="$ip4"
     [ -n "$vpnIcon" ] && line="$line $vpnIcon"
-    display_noline "$line"
+    display_noline "$ethIcon" "$line"
     shown=1
 done
 

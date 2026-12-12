@@ -54,4 +54,4 @@ else
 fi
 
 # match i3status-rust format: icon, percentage (width 2) and (used / total) in GB
-display "$icon   $text" "$color"
+display "$icon" "$text" "$color"

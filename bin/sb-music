@@ -21,4 +21,4 @@ esac
 
 song="$(playerctl metadata --format="{{title}} - {{artist}}")" || exit 2
 
-display "$icon  $song"
+display "$icon" "$song"

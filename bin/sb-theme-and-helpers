@@ -1,11 +1,19 @@
 #!/bin/sh
 # Theme and helper functions for statusbar scripts.
 
-dark="#424242"
-light="#535353"
-warning="#ffd218"
-critical="#f44336"
-foreground="#FFFFFF"
+# onedark, from chadwm (scripts/bar_themes/onedark and themes/onedark.h);
+# dwm's config.h uses the same colors.
+black="#1e222a"
+grey="#282c34"
+white="#abb2bf"
+green="#7eca9c"
+blue="#7aa2f7"
+darkblue="#668ee3"
+steelblue="#6d8dad"
+pink="#c678dd"
+orange="#caaa6a"
+warning="#ebcb8b"
+critical="#d47d85"
 
 echo="echo"
 
@@ -21,35 +29,47 @@ display_noline() {
     display "$@"
 }
 
+# display ICON [TEXT] [STATE_COLOR]
+# Draws the icon on a box in the block's color and the text in the block's
+# color on a grey box. STATE_COLOR ($warning or $critical) replaces the
+# block's color.
 display() {
-    if [ -n "$2" ]; then
-        background="$2"
-        if [ "$background" = "$warning" ]; then
-            foreground="#000000"
-        fi
-    else
-        case "$(basename "$0")" in
-            sb-music) background=$light ;;
-            sb-network) background=$dark ;;
-            sb-disk) background=$light ;;
-            sb-memory) background=$dark ;;
-            sb-loadavg) background=$light ;;
-            sb-mic) background=$dark ;;
-            sb-record) background=$dark ;;
-            sb-volume) background=$dark ;;
-            sb-battery) background=$light ;;
-            sb-cal) background=$dark ;;
-            sb-keyboard) background=$light ;;
-            sb-date) background="#F2F3F4"; foreground=$dark;;
-            *) background="#FFFFFF" ;;
-        esac
-    fi
-
+    icon="$1"
+    text="$2"
+    text_bg=$grey
+    case "$(basename "$0")" in
+        sb-music) color=$green ;;
+        sb-network) color=$blue ;;
+        sb-disk) color=$orange ;;
+        sb-memory) color=$pink ;;
+        sb-loadavg) color=$green ;;
+        sb-volume) color=$steelblue ;;
+        sb-battery) color=$white ;;
+        sb-cal) color=$pink ;;
+        sb-date) color=$darkblue ;;
+        *) color=$white ;;
+    esac
+    [ -n "$3" ] && color="$3"
+    text_fg=$color
 
     case "$STATUSBAR" in
-        dwmblocks) $echo "^b$background^^c$foreground^  $1  " ;;
-        *) $echo "$1" ;;
+        dwmblocks)
+            if [ -n "$text" ]; then
+                $echo "^b$color^^c$black^ $icon ^b$text_bg^^c$text_fg^ $text ^d^^f8^"
+            else
+                $echo "^b$color^^c$black^ $icon ^d^^f8^"
+            fi
+            ;;
+        *) $echo "$icon $text" ;;
     esac
 }
 
-
+# display_highlight TEXT
+# Draws TEXT in bold alone on a bright box with extra space, for what should be seen
+# first (the time).
+display_highlight() {
+    case "$STATUSBAR" in
+        dwmblocks) echo "^b$blue^^c$black^^B^   $1   ^d^^f8^" ;;
+        *) echo "$1" ;;
+    esac
+}

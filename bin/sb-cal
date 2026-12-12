@@ -49,11 +49,11 @@ EOF
 
 
     if [ "$ev_date" = "$today_hdr" ]; then
-        display "  $ev_time $ev_title"
+        display "" "$ev_time $ev_title"
     else
-        display "  $ev_date $ev_time $ev_title"
+        display "" "$ev_date $ev_time $ev_title"
     fi
 else
     # no timed event found
-    display " "
+    display ""
 fi

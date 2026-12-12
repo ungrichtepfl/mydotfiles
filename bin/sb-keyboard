@@ -15,4 +15,4 @@ case $BLOCK_BUTTON in
     6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
-display " 󰌌 "
+display "󰌌"

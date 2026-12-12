@@ -8,4 +8,4 @@ if [ ! -f "$PID_FILE" ]; then
 fi
 
 . sb-theme-and-helpers
-display ""
+display "" "" "$critical"

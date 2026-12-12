@@ -30,4 +30,4 @@ else
 fi
 
 # match i3status-rust format: icon, percentage and (used/total) in GB
-display "   $(printf "%2s" "$percent_used")% ($used_gib GB / $total_gib GB)" "$color"
+display "" "$(printf "%2s" "$percent_used")% ($used_gib GB / $total_gib GB)" "$color"

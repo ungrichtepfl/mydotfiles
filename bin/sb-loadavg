@@ -34,4 +34,4 @@ else
 fi
 
 # show only full percentage (integer)
-display "   $(printf "%2s" "$percent")%" "$color"
+display "" "$(printf "%2s" "$percent")%" "$color"

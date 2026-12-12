@@ -21,7 +21,7 @@ esac
 # Mute detection
 if pactl get-sink-mute "$SINK" 2>/dev/null | grep -qi "yes"; then
     # Use a Nerd Font glyph for mute so it renders with FontAwesomeNerdFont
-    display " " $warning
+    display "" "" "$warning"
     exit
 fi
 
@@ -33,11 +33,11 @@ if [ -z "$volume" ]; then
 fi
 
 if [ "$volume" -gt 40 ]; then
-    icon=" "
+    icon=""
 elif [ "$volume" -gt 15 ]; then
-    icon=" "
+    icon=""
 else
-    icon=" "
+    icon=""
 fi
 
-display "$icon $volume%"
+display "$icon" "$volume%"
