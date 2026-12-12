@@ -1,7 +1,7 @@
 #!/bin/sh
 
 if [ "$1" = "back" ];then
-    notify-send --urgency=critical "Winti to Baden" "<tt>$(fahrplan from Winterthur to Baden)</tt>"
+    notify-send --expire-time=0 "Winti to Baden" "<tt>$(fahrplan from Winterthur to Baden)</tt>"
 else
-    notify-send --urgency=critical "Baden to Winti" "<tt>$(fahrplan from Baden to Winterthur)</tt>"
+    notify-send --expire-time=0 "Baden to Winti" "<tt>$(fahrplan from Baden to Winterthur)</tt>"
 fi
