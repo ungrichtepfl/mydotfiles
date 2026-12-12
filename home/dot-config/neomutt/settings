@@ -62,6 +62,7 @@ set pager_stop
 set menu_scroll
 set tilde
 unset markers
+set wrap = 100 # Wrap mail text at 100 characters: long lines on a wide window are hard to read
 
 set mailcap_path = ~/.config/neomutt/mailcap
 set header_cache_compress_method = "zstd"
