@@ -1,6 +1,6 @@
 #!/bin/sh
-# Claude Code status line: model (grey, it rarely changes), context and rate
-# limit usage as onedark boxes, like the dwm statusbar (mydotfiles/bin/sb-theme-and-helpers).
+# Claude Code status line: account and model (grey, they rarely change), context
+# and rate limit usage as onedark boxes, like the dwm statusbar (mydotfiles/bin/sb-theme-and-helpers).
 input=$(cat)
 
 black='30;34;42'
@@ -44,6 +44,14 @@ printf '%s' "$input" | jq -r '
   ] | join("\t")' 2>/dev/null |
 {
     IFS=$(printf '\t') read -r model effort ctx five five_reset seven || exit 0
+
+    # Logged-in account, from Claude Code's own state file.
+    org=$(jq -r '.oauthAccount.organizationUuid // empty' ~/.claude.json 2>/dev/null)
+    case $org in
+        '') ;;
+        cc962d44-3ca9-400a-a46b-af1d0d03a425) box "󰀄" "private" "$gray3" "$white" "$white" ;;
+        *) box "󰀄" "scewo" "$gray3" "$white" "$white" ;;
+    esac
 
     if [ "$model" != - ]; then
         text=$model
