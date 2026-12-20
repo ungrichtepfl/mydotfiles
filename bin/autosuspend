@@ -1,0 +1,101 @@
+#!/bin/sh
+# Lock and suspend the laptop when nobody uses it.
+#
+#   autosuspend daemon   lock and suspend after the configured idle time
+#   autosuspend menu     choose the idle time on battery with dmenu
+#
+# Config: ~/.config/autosuspend, a shell file with the variables of load_config
+# (minutes, 0 means never). Changes apply without a restart.
+# xss-lock does the lock itself, on the X screen saver timeout set here.
+# It does not suspend while audio plays.
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/autosuspend"
+check_seconds=30
+
+load_config() {
+    LOCK_MINUTES=15
+    SUSPEND_ON_BATTERY_MINUTES=30
+    SUSPEND_ON_AC_MINUTES=0
+    # shellcheck source=/dev/null
+    [ -f "$config" ] && . "$config"
+}
+
+log() {
+    logger -t autosuspend -p "user.$1" "$2"
+}
+
+on_battery() {
+    grep -qx Discharging /sys/class/power_supply/BAT*/status
+}
+
+audio_playing() {
+    grep -qs RUNNING /proc/asound/card*/pcm*p/sub*/status
+}
+
+daemon() {
+    applied_lock_minutes=""
+    while :; do
+        load_config
+        if [ "$LOCK_MINUTES" != "$applied_lock_minutes" ]; then
+            if xset s $((LOCK_MINUTES * 60)); then
+                applied_lock_minutes=$LOCK_MINUTES
+            else
+                log err "xset s failed, cannot set the lock time to $LOCK_MINUTES min"
+            fi
+        fi
+        if on_battery; then
+            minutes=$SUSPEND_ON_BATTERY_MINUTES
+        else
+            minutes=$SUSPEND_ON_AC_MINUTES
+        fi
+
+        if [ "$minutes" -gt 0 ]; then
+            if idle_ms="$(xprintidle)"; then
+                if [ "$idle_ms" -ge $((minutes * 60000)) ] && ! audio_playing; then
+                    log info "idle for $minutes min, suspending"
+                    loginctl suspend || log err "loginctl suspend failed"
+                fi
+            else
+                log err "xprintidle failed, cannot measure idle time"
+            fi
+        fi
+        sleep "$check_seconds"
+    done
+}
+
+menu() {
+    . sb-theme-and-helpers
+    load_config
+    choice="$(for minutes in 0 5 10 15 30 60; do
+        if [ "$minutes" -eq 0 ]; then label="never"; else label="$minutes min"; fi
+        [ "$minutes" -eq "$SUSPEND_ON_BATTERY_MINUTES" ] && label="$label  (now)"
+        echo "$label"
+    done | dmenu -i -l 6 -fn FontAwesomeNerdFont-12 -nb "$black" -nf "$white" -sb "$blue" -sf "$black" \
+        -p "Suspend on battery after:")" || exit 0
+    case "$choice" in
+        never*) minutes=0 ;;
+        *) minutes="${choice%% *}" ;;
+    esac
+    case "$minutes" in
+        *[!0-9]* | '') notify-send "Autosuspend" "Not a number: $choice"; exit 1 ;;
+    esac
+
+    if grep -q '^SUSPEND_ON_BATTERY_MINUTES=' "$config" 2>/dev/null; then
+        sed -i "s/^SUSPEND_ON_BATTERY_MINUTES=.*/SUSPEND_ON_BATTERY_MINUTES=$minutes/" "$config"
+    else
+        mkdir -p "$(dirname "$config")"
+        echo "SUSPEND_ON_BATTERY_MINUTES=$minutes" >>"$config"
+    fi
+
+    if [ "$minutes" -eq 0 ]; then
+        notify-send "Autosuspend" "Never on battery"
+    else
+        notify-send "Autosuspend" "On battery after $minutes min idle"
+    fi
+}
+
+case "$1" in
+    daemon) daemon ;;
+    menu) menu ;;
+    *) echo "usage: autosuspend daemon|menu" >&2; exit 2 ;;
+esac

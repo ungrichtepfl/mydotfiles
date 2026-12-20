@@ -13,6 +13,7 @@ notify() {
 
 case "$BLOCK_BUTTON" in
     1) notify "$(acpi -b | awk -F ': |, ' '{printf "%s\n%s\n", $2, $4}')" ;;
+    2) run_detached autosuspend menu ;;
     6) run_detached sensible-terminal.sh -e "$EDITOR" "$0" ;;
 esac
 
